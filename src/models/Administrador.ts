@@ -6,10 +6,12 @@ export class Administrador extends Usuario {
 
   constructor(nome: string, email: string) {
     super(nome, email);
-    this.codigoSeguranca = "abc"; // padrão
+    this.codigoSeguranca = "abc"; // valor padrão
   }
 
   autenticarAdministrador(senha: string, codigo: string): boolean {
-    return super.autenticar(senha) && this.codigoSeguranca === codigo;
+    const senhaCorreta = this.autenticar(senha);
+    const codigoCorreto = this.codigoSeguranca === codigo;
+    return senhaCorreta && codigoCorreto;
   }
 }
